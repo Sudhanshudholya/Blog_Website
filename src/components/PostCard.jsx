@@ -1,21 +1,60 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { usePosts } from "../context/PostContext";
 
 const PostCard = ({ post }) => {
-
   const { deletePost } = usePosts();
 
+  const navigate = useNavigate();
+
+  // Same Image URL
+  const imageUrl = `https://picsum.photos/900/500?random=${post.id}`;
+
   return (
-    <div className="d-flex flex-column justify-content-center align-items-center vh-100 shadow p-4">
-      PostCard : {post?.id}
-      <button onClick={() => deletePost(post.id)}>X</button>
-      <h2 className="d-flex flex-column justify-content-center align-items-center shadow p-4">
-        Post : {post?.title}
+    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 p-4 flex flex-col justify-between">
+      
+      {/* Top */}
+      <div className="flex justify-between items-start">
+        <span className="text-xs sm:text-sm text-gray-500">
+          Post #{post?.id}
+        </span>
+
+        <button
+          onClick={() => deletePost(post.id)}
+          className="bg-red-500 hover:bg-red-600 text-white text-xs px-2 py-1 rounded"
+        >
+          ✕
+        </button>
+      </div>
+
+      {/* Image */}
+      <img
+        onClick={() =>
+          navigate(`/post/${post.id}`, {
+            state: {
+              image: imageUrl,
+            },
+          })
+        }
+        src={imageUrl}
+        alt="Post"
+        className="
+          w-full h-36 sm:h-40 md:h-44
+          object-cover rounded-lg mt-3
+          cursor-pointer hover:scale-105
+          transition duration-300
+        "
+      />
+
+      {/* Title */}
+      <h2 className="mt-3 text-sm sm:text-base md:text-lg font-semibold text-gray-800 line-clamp-2">
+        {post?.title}
       </h2>
-      <h2 className="d-flex">{post?.body}</h2>
-      <p>Mon, 21 Dec 2020 14:57 GMT</p>
-      <img src={'https://picsum.photos/200/300?random=1'} alt="Picsum" className="rodunded shadom mt-3 w-full h-36 " />
-      <h2>{post?.id}</h2>
+
+      {/* Body */}
+      <p className="text-xs sm:text-sm text-gray-600 mt-2 line-clamp-3">
+        {post?.body}
+      </p>
     </div>
   );
 };

@@ -30,7 +30,7 @@ export const PostProvider = ({children}) => {
           fetchPosts()
     }, [])
 
-    const indexOfLast = currentPage + POST_PAGE
+    const indexOfLast = currentPage * POST_PAGE
 
     const indexOfFirst = indexOfLast - POST_PAGE
 
@@ -40,19 +40,21 @@ export const PostProvider = ({children}) => {
         const updated = posts.filter((post) => post.id !== id)
         setPosts(updated)
     }
-  return (
-    <PostContext.Provider value={{
-        posts, 
+   return (
+    <PostContext.Provider
+      value={{
+        posts,
         loading,
         currentPage,
         currentPosts,
         setCurrentPage,
         deletePost,
-        POST_PAGE
-    }}>
-           {children}
+        POST_PAGE,
+      }}
+    >
+      {children}
     </PostContext.Provider>
-  )
+  );
 }
 
 export default PostContext
